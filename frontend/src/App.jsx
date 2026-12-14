@@ -7,12 +7,10 @@ import SupervisorDashboard from './stock-management/pages/SupervisorDashboard';
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/zentory">
       <Routes>
         <Route path="/" element={<Login />} />
-
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
-
         <Route path="/supervisor-dashboard" element={<SupervisorDashboard />} />
       </Routes>
     </BrowserRouter>
