@@ -156,7 +156,6 @@ function AdminDashboard() {
             <span><FaUserTie /></span>
             <div>
               <h4>{user.name || 'Admin'}</h4>
-              <small>Administrator</small>
             </div>
           </div>
         </header>
