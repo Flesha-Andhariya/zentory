@@ -181,9 +181,23 @@ body {
   color: #55a5ff;
   font-size: 15px;
 }
-.features-container {
-  display: grid;
+.features-container-home{
   grid-template-columns: repeat(4, 1fr);
+  display: grid;
+  gap: 22px;
+  margin: 0 auto;
+  width: 80%;
+}
+.features-container-about{
+  grid-template-columns: repeat(2, 1fr);
+  display: grid;
+  gap: 22px;
+  margin: 0 auto;
+  width: 80%;
+}
+.features-container-services{
+  grid-template-columns: repeat(3, 1fr);
+  display: grid;
   gap: 22px;
   margin: 0 auto;
   width: 80%;
@@ -342,6 +356,85 @@ body {
   color: #ff4757;
   font-size: 19px;
 }
+
+/*about page*/
+.about-hero-bg {
+  background-image:
+    linear-gradient(
+      120deg,
+      rgba(0, 15, 35, 0.55),
+      rgba(0, 35, 75, 0.20),
+      rgba(0, 10, 30, 0.55)
+    ),
+    url('../img/about.png');
+}
+
+/* MISSION AND VISION 
+
+.mission-vision {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 28px 7%;
+}
+
+.mission-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: #14243e;
+  border: 1px solid #263d60;
+  border-radius: 18px;
+  padding: 25px;
+  transition: 0.3s ease;
+}
+
+.mission-card:hover {
+  transform: translateY(-5px);
+  border-color: #398cff;
+  box-shadow: 0 12px 35px rgba(24, 111, 255, 0.16);
+}
+
+.mission-icon {
+  min-width: 100px;
+  min-height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-right: 1px solid #263d60;
+  padding-right: 20px;
+  color: #398cff;
+  font-size: 50px;
+}
+
+.mission-card h3 {
+  color: #ffffff;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.mission-card p {
+  color: #b6c3d7;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+/*services*/
+.services-hero-bg {
+  background-image:
+    linear-gradient(
+      120deg,
+      rgba(0, 15, 35, 0.55),
+      rgba(0, 35, 75, 0.20),
+      rgba(0, 10, 30, 0.55)
+    ),
+    url('../img/services.png');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 
 /*login page*/
 .login-container {

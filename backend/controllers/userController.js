@@ -1,9 +1,10 @@
+
 const db = require('../config/db');
 
 // Get All Users
 const getUsers = (req, res) => {
     const sql = `
-        SELECT id, email, role
+        SELECT id, name, email, role
         FROM users
         ORDER BY id DESC
     `;
@@ -24,23 +25,20 @@ const getUsers = (req, res) => {
 
 // Add New User
 const addUser = (req, res) => {
-    const { email, password, role } = req.body;
+    const { name, email, password, role } = req.body;
 
-    // Validate Required Fields
-    if (!email || !password || !role) {
+    if (!name || !email || !password || !role) {
         return res.status(400).json({
-            message: 'Email, password and role are required'
+            message: 'Name, email, password and role are required'
         });
     }
 
-    // Validate Role
     if (!['admin', 'supervisor'].includes(role)) {
         return res.status(400).json({
             message: 'Role must be admin or supervisor'
         });
     }
 
-    // Hash Password
     const bcrypt = require('bcryptjs');
 
     bcrypt.hash(password, 10, (err, hashedPassword) => {
@@ -51,13 +49,11 @@ const addUser = (req, res) => {
         }
 
         const sql = `
-            INSERT INTO users (email, password, role)
-            VALUES (?, ?, ?)
+            INSERT INTO users (name, email, password, role)
+            VALUES (?, ?, ?, ?)
         `;
 
-        db.query(
-            sql,
-            [email, hashedPassword, role],
+        db.query(sql, [name, email, hashedPassword, role],
             (err, result) => {
                 if (err) {
                     return res.status(500).json({
@@ -77,11 +73,11 @@ const addUser = (req, res) => {
 // Update User
 const updateUser = (req, res) => {
     const { id } = req.params;
-    const { email, role } = req.body;
+    const { name, email, role } = req.body;
 
-    if (!email || !role) {
+    if (!name || !email || !role) {
         return res.status(400).json({
-            message: 'Email and role are required'
+            message: 'Name, email and role are required'
         });
     }
 
@@ -93,11 +89,11 @@ const updateUser = (req, res) => {
 
     const sql = `
         UPDATE users
-        SET email = ?, role = ?
+        SET name = ?, email = ?, role = ?
         WHERE id = ?
     `;
 
-    db.query(sql, [email, role, id], (err, result) => {
+    db.query(sql, [name, email, role, id], (err, result) => {
         if (err) {
             return res.status(500).json({
                 message: 'Error updating user'
@@ -120,7 +116,6 @@ const updateUser = (req, res) => {
 const deleteUser = (req, res) => {
     const { id } = req.params;
 
-    // Prevent Admin from deleting own account
     if (Number(id) === req.user.id) {
         return res.status(400).json({
             message: 'You cannot delete your own account'
