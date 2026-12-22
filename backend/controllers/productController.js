@@ -90,7 +90,6 @@ const updateProduct = (req, res) => {
             description = ?
         WHERE id = ?
     `;
-
     const values = [
         product_name,
         category || null,
@@ -99,7 +98,6 @@ const updateProduct = (req, res) => {
         description || null,
         id
     ];
-
     db.query(sql, values, (err, result) => {
         if (err) {
             return res.status(500).json({
@@ -124,9 +122,7 @@ const updateProduct = (req, res) => {
 // Delete Product
 const deleteProduct = (req, res) => {
     const { id } = req.params;
-
     const sql = 'DELETE FROM products WHERE id = ?';
-
     db.query(sql, [id], (err, result) => {
         if (err) {
             return res.status(500).json({
@@ -134,19 +130,16 @@ const deleteProduct = (req, res) => {
                 error: err.message
             });
         }
-
         if (result.affectedRows === 0) {
             return res.status(404).json({
                 message: 'Product not found'
             });
         }
-
         res.status(200).json({
             message: 'Product deleted successfully'
         });
     });
 };
-
 module.exports = {
     getProducts,
     addProduct,
