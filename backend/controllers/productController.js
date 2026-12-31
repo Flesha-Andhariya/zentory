@@ -105,13 +105,11 @@ const updateProduct = (req, res) => {
                 error: err.message
             });
         }
-
         if (result.affectedRows === 0) {
             return res.status(404).json({
                 message: 'Product not found or no changes made'
             });
         }
-
         res.status(200).json({
             message: 'Product updated successfully'
         });
