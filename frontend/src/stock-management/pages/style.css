@@ -1261,7 +1261,12 @@ body {
   border-radius: 8px;
   font-size: 14px;
 }
-/* Modal */
+.products-search input {
+  color: #f8fafc;
+  outline: none;
+}
+
+/* Product Modal */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1270,121 +1275,140 @@ body {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(5px);
+  background: rgba(3, 9, 20, 0.82);
+  backdrop-filter: blur(9px);
 }
 .modal-card {
-  width: 100%;
-  max-width: 480px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 25px;
-  background: #172438;
-  border: 1px solid #29394f;
-  border-radius: 14px;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  width: 40%;
+  padding: 30px;
+  background: #091d3a;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
 }
 .modal-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 22px;
+  align-items: flex-start;
+  margin-bottom: 30px;
 }
 .modal-header h3 {
-  color: #f1f5f9;
-  font-size: 20px;
+  color: #f8fafc;
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+.modal-header p {
+  color: #94a3b8;
+  font-size: 13px;
 }
 .modal-close {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   color: #94a3b8;
-  background: transparent;
-  border: none;
-  font-size: 25px;
+  background: #29394f;
+  border: 1px solid #34445c;
+  border-radius: 8px;
+  font-size: 22px;
   cursor: pointer;
+  transition: 0.2s;
+}
+.modal-close:hover {
+  color: white;
+  background: #dc4545;
 }
 .modal-form {
   display: flex;
   flex-direction: column;
+  gap: 24px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
-.modal-form label {
-  color: #cbd5e1;
+.form-group label {
+  color: #dbeafe;
   font-size: 13px;
-  font-weight: 500;
-  margin-top: 5px;
+  font-weight: 600;
+  text-align: left;
 }
-.modal-form input,
-.modal-form textarea {
+.form-group label span {
+  color: #60a5fa;
+}
+.form-group input {
   width: 100%;
-  padding: 11px 13px;
-  color: #f1f5f9;
-  background: #101c2e;
-  border: 1px solid #34445b;
-  border-radius: 7px;
+  height: 46px;
+  padding: 0 14px;
+  color: #f8fafc;
+  background: #101c30;
+  border: 1px solid #34445c;
+  border-radius: 9px;
   outline: none;
-  font-size: 14px;
+  font-size: 13px;
+  transition: 0.25s;
 }
-.modal-form input:focus,
-.modal-form textarea:focus {
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+.form-group input::placeholder {
+  color: #64748b;
 }
-.modal-form textarea {
-  min-height: 85px;
-  resize: vertical;
+.form-group input:focus {
+  border-color: #ffffff;
 }
 .modal-actions {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 15px;
+  gap: 20px;
+  padding-top: 20px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
 }
+.modal-actions .btn {
+  min-width: 115px;
+  height: 43px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.modal-actions .btn-primary {
+  width: 100%;
+}
+.modal-actions .btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 7px;
+  justify-content: center;
+  gap: 8px;
+  min-width: 110px;
+  height: 42px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: 600;
+  letter-spacing: 0.2px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: all 0.25s ease;
 }
 .btn-primary {
-  color: #fff;
-  background: #398cff;
+  color: #ffffff;
+  background:  #2563eb;
 }
 .btn-primary:hover {
-  background: #2475df;
+  transform: translateY(-2px);
 }
-.btn-secondary {
-  color: #cbd5e1;
-  background: #29394f;
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
-.btn-secondary:hover {
-  background: #354963;
-}
-@media (max-width: 600px) {
-  .products-heading {
-    align-items: flex-start;
-    gap: 15px;
-    flex-direction: column;
-  }
-  .products-search {
-    max-width: 100%;
-  }
-  .modal-card {
-    padding: 18px;
-  }
-  .modal-actions {
-    flex-direction: column-reverse;
-  }
-  .modal-actions .btn {
-    width: 100%;
-  }
-}
+
+
 
 
 
@@ -1422,10 +1446,6 @@ body {
   font-size: 13px;
 }
 
-.supervisor-stock-form input:focus,
-.supervisor-stock-form select:focus {
-  border-color: #69baff;
-}
 
 .supervisor-stock-form select option {
   background: #152641;

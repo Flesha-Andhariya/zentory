@@ -270,80 +270,52 @@ function Products() {
           </table>
         </div>
 
+           
         {modalOpen && (
-          <div className="modal-overlay">
+        <div className="modal-overlay">
             <div className="modal-card">
+            <div className="modal-header">
+                <div>
+                <h3>{editProduct ? 'Edit Product' : 'Add New Product'}</h3>
+                <p>{editProduct ? 'Update product details' : 'Add a new product to your inventory'}</p>
+                </div>
+                <button className="modal-close" type="button" onClick={() => setModalOpen(false)}>×</button>
+            </div>
 
-              <div className="modal-header">
-                <h3>{editProduct ? 'Edit Product' : 'Add Product'}</h3>
-
-                <button
-                  className="modal-close"
-                  onClick={() => setModalOpen(false)}
-                >
-                  ×
-                </button>
-              </div>
-
-              <form onSubmit={handleSubmit} className="modal-form">
-
-                <label>Product Name</label>
-                <input
-                  type="text"
-                  value={form.product_name}
-                  onChange={(e) => setForm({...form, product_name: e.target.value})}
-                  required
-                />
-
-                <label>Category</label>
-                <input
-                  type="text"
-                  value={form.category}
-                  onChange={(e) => setForm({...form, category: e.target.value})}
-                />
-
-                <label>Quantity</label>
-                <input
-                  type="number"
-                  min="0"
-                  value={form.quantity}
-                  onChange={(e) => setForm({...form, quantity: e.target.value})}
-                  required
-                />
-
-                <label>Price</label>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  value={form.price}
-                  onChange={(e) => setForm({...form, price: e.target.value})}
-                  required
-                />
-
-                <label>Description</label>
-                <textarea
-                  value={form.description}
-                  onChange={(e) => setForm({...form, description: e.target.value})}
-                />
-
-                <div className="modal-actions">
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => setModalOpen(false)}
-                  >
-                    Cancel
-                  </button>
-
-                  <button type="submit" className="btn btn-primary">
-                    {editProduct ? 'Update Product' : 'Add Product'}
-                  </button>
+            <form onSubmit={handleSubmit} className="modal-form">
+                <div className="form-row">
+                <div className="form-group">
+                    <label>Product Name </label>
+                    <input type="text" placeholder="Enter product name" value={form.product_name} onChange={(e) => setForm({...form, product_name: e.target.value})} required />
                 </div>
 
-              </form>
+                <div className="form-group">
+                    <label>Category</label>
+                    <input type="text" placeholder="Enter category" value={form.category} onChange={(e) => setForm({...form, category: e.target.value})} />
+                </div>
+                </div>
+
+                <div className="form-row">
+                <div className="form-group">
+                    <label>Quantity </label>
+                    <input type="number" min="0" placeholder="Enter quantity" value={form.quantity} onChange={(e) => setForm({...form, quantity: e.target.value})} required />
+                </div>
+
+                <div className="form-group">
+                    <label>Price (₹) </label>
+                    <input type="number" min="0"  placeholder="Enter price" value={form.price} onChange={(e) => setForm({...form, price: e.target.value})} required />
+                </div>
+                </div>
+
+                <div className="modal-actions">
+               
+                <button type="submit" className="btn btn-primary">
+                    {editProduct ? 'Update Product' : 'Add Product'}
+                </button>
+                </div>
+            </form>
             </div>
-          </div>
+        </div>
         )}
 
       </div>
