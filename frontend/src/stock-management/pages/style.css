@@ -1014,11 +1014,12 @@ body {
 
 /* Stock IN and OUT Labels */
 .stock-type {
-  display: inline-block;
+  display: flex;
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 10px;
   font-weight: 600;
+  gap: 18px;
 }
 
 .stock-type.in {
@@ -1052,10 +1053,7 @@ body {
   transition: 0.3s;
 }
 
-.low-stock-item:hover {
-  background: #223854;
-  border-color: #3b5b7e;
-}
+
 
 .low-stock-item h4 {
   color: #f1f5f9;
@@ -1409,7 +1407,469 @@ body {
 }
 
 
+/* Stock Management Page */
+.stock-page {
+    padding: 28px;
+    min-height: 100vh;
+    background: #080f1e;
+    color: #ffffff;
+}
 
+.stock-header {
+    margin-bottom: 25px;
+}
+
+.stock-header h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.stock-header p {
+    color: #91a3bd;
+    font-size: 14px;
+}
+
+.stock-card {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 25px;
+    background: #14243b;
+    border: 1px solid #293b59;
+    border-radius: 14px;
+}
+
+.stock-card h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #ffffff;
+}
+
+.stock-group {
+    margin-bottom: 18px;
+    flex: 1;
+}
+
+.stock-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    color: #a9bad1;
+}
+
+.stock-group input,
+.stock-group select {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    background: #1d304f;
+    color: #ffffff;
+    border: 1px solid #304667;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.stock-group input:focus,
+.stock-group select:focus {
+    border-color: #438fff;
+}
+
+.stock-group input::placeholder {
+    color: #71839e;
+}
+
+.stock-group select option {
+    background: #1d304f;
+    color: #ffffff;
+}
+
+
+.stock-type button {
+    width: 50%;
+    height: 40px;
+    border: 1px solid #304667;
+    border-radius: 9px;
+    background: #1d304f;
+    color: #a9bad1;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.stock-type button.in.active {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: #22c55e;
+    color: #4ade80;
+}
+
+.stock-type button.out.active {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: #ef4444;
+    color: #f87171;
+}
+
+.stock-type button:hover {
+    border-color: #438fff;
+}
+
+.stock-row {
+    display: flex;
+    gap: 18px;
+}
+
+.stock-success,
+.stock-error {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.stock-success {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+}
+
+.stock-error {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
+}
+
+.stock-submit {
+    width: 100%;
+    height: 42px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(100deg, #2875f0, #5145e5);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.stock-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.stock-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .stock-page {
+        padding: 15px;
+    }
+
+    .stock-card {
+        padding: 18px;
+    }
+
+    .stock-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .stock-type {
+        flex-direction: column;
+    }
+
+    .stock-type button {
+        width: 100%;
+    }
+}
+
+.stock-page {
+  background-image: linear-gradient(120deg, rgba(0, 15, 35, .55), rgba(0, 35, 75, .2), rgba(0, 10, 30, .55)), url('../img/sm.png');
+}
+.stock-card {
+    width: 90%;
+    max-width: 1100px;
+    min-height: 650px;
+    margin: 25px auto;
+    padding: 55px 65px;
+    background: rgba(15, 32, 58, 0.88);
+    border: 1px solid rgba(112, 163, 220, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(14px);
+}
+
+.stock-card h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.stock-subtitle {
+    font-size: 15px;
+    margin-bottom: 40px;
+    color: #bfbcbc;
+}
+
+.stock-group {
+    margin-bottom: 35px;
+}
+
+.stock-group label {
+    font-size: 15px;
+    margin-bottom: 13px;
+    text-align: left;
+}
+
+.stock-group select,
+.stock-group input {
+    font-size: 15px;
+    padding: 0 20px;
+}
+
+.stock-type button {
+    font-size: 17px;
+}
+
+.stock-type button small {
+    font-size: 13px;
+}
+
+.stock-submit {
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+
+
+/* Stock History Page */
+
+.history-page {
+    min-height: 100vh;
+    padding: 28px;
+    background: #080f1e;
+    color: #ffffff;
+}
+
+.history-header {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.history-header h2 {
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #fff;
+}
+
+.history-header p {
+    color: #91a3bd;
+    font-size: 14px;
+}
+
+.history-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px;
+    background: #14243b;
+    border: 1px solid #263b59;
+    border-radius: 11px;
+}
+
+.summary-card span {
+    color: #a9bad1;
+    font-size: 13px;
+}
+
+.summary-card h3 {
+    font-size: 21px;
+}
+
+.in-text {
+    color: #4ade80 !important;
+    font-weight: 600;
+}
+
+.out-text {
+    color: #f87171 !important;
+    font-weight: 600;
+}
+
+.history-card {
+    padding: 20px;
+    background: #14243b;
+    border: 1px solid #263b59;
+    border-radius: 13px;
+}
+
+.history-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.history-filters input,
+.history-filters select {
+    height: 43px;
+    padding: 0 13px;
+    background: #1d304f;
+    color: #ffffff;
+    border: 1px solid #304667;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.history-filters input:first-child {
+    flex: 1;
+}
+
+.history-filters input[type="date"] {
+    width: 155px;
+    color-scheme: dark;
+}
+
+.history-filters select {
+    width: 165px;
+}
+
+.history-filters input:focus,
+.history-filters select:focus {
+    border-color: #438fff;
+}
+
+.history-filters input::placeholder {
+    color: #8293ad;
+}
+
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.history-table thead {
+    background: #1d304f;
+}
+
+.history-table th {
+    padding: 14px 12px;
+    color: #91a3bd;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.history-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #293b59;
+    font-size: 13px;
+    color: #e5edf8;
+    text-align: left;
+}
+
+.history-table tbody tr:hover {
+    background: rgba(67, 143, 255, 0.07);
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.product-name {
+    font-weight: 600;
+}
+
+.user-email {
+    color: #c4d2e5 !important;
+}
+
+.history-badge,
+.role-badge {
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-in {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.13);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-out {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.13);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.role-admin {
+    color: #bba4ff;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+.role-supervisor {  
+    background: rgba(34, 211, 238, 0.14);
+    color: #67e8f9;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+}
+.history-date {
+    white-space: nowrap;
+    color: #c4d2e5 !important;
+}
+
+.history-message,
+.history-error,
+.no-history {
+    padding: 30px !important;
+    text-align: center;
+    color: #91a3bd !important;
+}
+
+.history-error {
+    color: #f87171 !important;
+}
+
+@media (max-width: 768px) {
+    .history-page {
+        padding: 18px;
+    }
+
+    .history-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .history-filters {
+        flex-direction: column;
+    }
+
+    .history-filters input:first-child,
+    .history-filters input[type="date"],
+    .history-filters select {
+        width: 100%;
+    }
+
+    .history-card {
+        padding: 13px;
+    }
+}
 
 
 /* SUPERVISOR STOCK MANAGEMENT */
